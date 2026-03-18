@@ -1,20 +1,22 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, Playfair_Display } from "next/font/google";
+import { Cormorant_Garamond, Outfit } from "next/font/google";
 import "./globals.css";
 
-const inter = Inter({
-  variable: "--font-geist-sans",
+const display = Cormorant_Garamond({
+  variable: "--font-display",
   subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
 });
 
-const playfair = Playfair_Display({
-  variable: "--font-geist-mono",
+const body = Outfit({
+  variable: "--font-body",
   subsets: ["latin"],
+  weight: ["300", "400", "500", "600", "700"],
 });
 
 export const metadata: Metadata = {
   title: "Bloom — Your Pregnancy Companion",
-  description: "Combat nausea and fatigue with gentle, evidence-based support. You're growing something amazing. 🌸",
+  description: "Combat nausea and fatigue with gentle, evidence-based support.",
   manifest: "/manifest.json",
   appleWebApp: {
     capable: true,
@@ -28,7 +30,7 @@ export const viewport: Viewport = {
   initialScale: 1,
   maximumScale: 1,
   userScalable: false,
-  themeColor: "#FFF5F0",
+  themeColor: "#FBF7F2",
 };
 
 export default function RootLayout({
@@ -41,9 +43,7 @@ export default function RootLayout({
       <head>
         <link rel="apple-touch-icon" href="/icon-192.png" />
       </head>
-      <body
-        className={`${inter.variable} ${playfair.variable} antialiased`}
-      >
+      <body className={`${display.variable} ${body.variable} antialiased grain`}>
         {children}
       </body>
     </html>
